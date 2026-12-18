@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Zomato Restaurant Analytics — Python Dependencies
+# Install with: pip install -r requirements.txt
+# Tested on Python 3.11
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Data manipulation
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Excel report generation
+openpyxl>=3.1.0
+xlsxwriter>=3.1.0
+
+# Configuration
+pyyaml>=6.0
+
+# Statistical analysis
+scipy>=1.10.0
+
+# Testing
+pytest>=7.3.0
+
+# Data generation (synthetic datasets only — not needed in production)
+faker>=18.0.0
+
+# Jupyter notebooks
+jupyter>=1.0.0
+ipykernel>=6.0.0
+nbformat>=5.7.0

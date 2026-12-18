@@ -1,0 +1,106 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Zomato Restaurant Analytics — Main Configuration
+# Edit this file to change input paths, output paths, date ranges,
+# and processing options. Do NOT change the structure — only values.
+# ─────────────────────────────────────────────────────────────────────────────
+
+project:
+  name: "Zomato Restaurant Analytics System"
+  version: "1.0.0"
+  analyst: "Cynaris Solutions Intern"
+
+# ── File Paths ────────────────────────────────────────────────────────────────
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  external_dir: "data/external"
+
+  files:
+    transactions: "da_sales_transactions.csv"
+    products:     "da_product_catalogue.csv"
+    customers:    "da_customer_profiles.csv"
+
+  # Column name aliases — update here if real data has different column names
+  column_map:
+    order_id:                    "order_id"
+    customer_id:                 "customer_id"
+    restaurant_id:               "restaurant_id"
+    product_id:                  "product_id"
+    order_date:                  "order_date"
+    order_status:                "order_status"
+    quantity:                    "quantity"
+    unit_price:                  "unit_price"
+    net_amount:                  "net_amount"
+    delivery_time_minutes:       "delivery_time_minutes"
+    preparation_time_minutes:    "preparation_time_minutes"
+    customer_rating:             "customer_rating"
+    is_refunded:                 "is_refunded"
+    refund_amount:               "refund_amount"
+    payment_method:              "payment_method"
+
+# ── Output Paths ──────────────────────────────────────────────────────────────
+output:
+  reports_dir:        "reports"
+  excel_dir:          "reports/excel"
+  pdf_dir:            "reports/pdf"
+  summaries_dir:      "reports/summaries"
+  visualizations_dir: "visualizations"
+  logs_dir:           "logs"
+  sql_db:             "data/processed/analytics.db"
+
+# ── Analysis Parameters ───────────────────────────────────────────────────────
+analysis:
+  # Date range for analysis (leave blank for full dataset)
+  start_date: ""   # Format: YYYY-MM-DD  e.g. "2024-01-01"
+  end_date:   ""   # Format: YYYY-MM-DD  e.g. "2024-03-31"
+
+  # Minimum orders for a restaurant to be included in rankings
+  min_orders_for_ranking: 10
+
+  # Number of top/bottom restaurants to highlight
+  top_n: 10
+  bottom_n: 10
+
+  # Order statuses considered "valid" (used in KPI calculations)
+  valid_statuses:
+    - "Delivered"
+    - "Refunded"
+    - "Partially Refunded"
+
+  # Order statuses considered "refunded"
+  refund_statuses:
+    - "Refunded"
+    - "Partially Refunded"
+
+  # Delivered-only statuses (for rating and delivery time KPIs)
+  delivered_status: "Delivered"
+
+# ── Anomaly Detection ─────────────────────────────────────────────────────────
+anomaly:
+  zscore_threshold: 3.0        # Z-score beyond which a value is an outlier
+  iqr_multiplier: 1.5          # IQR multiplier for fence-based outlier detection
+  rating_drop_threshold: 0.5   # Week-over-week rating drop to flag
+  refund_rate_threshold: 30.0  # Refund rate % above which to flag a restaurant
+  delivery_outlier_minutes: 90 # Delivery time above this is flagged
+
+# ── Visualization ─────────────────────────────────────────────────────────────
+visualization:
+  style: "seaborn-v0_8-whitegrid"
+  figure_dpi: 150
+  figure_width: 12
+  figure_height: 7
+  color_palette: "husl"
+  top_color: "#2ecc71"
+  bottom_color: "#e74c3c"
+  neutral_color: "#3498db"
+  save_format: "png"
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level: "INFO"          # DEBUG / INFO / WARNING / ERROR
+  log_to_file: true
+  log_to_console: true
+  log_filename: "analytics_run.log"
+
+# ── Dry Run ───────────────────────────────────────────────────────────────────
+dry_run: false   # Set to true to validate without writing any output files
